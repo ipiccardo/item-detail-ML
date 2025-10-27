@@ -33,7 +33,11 @@ export default function ProductDetail({ product }: ProductDetailProps): JSX.Elem
   const variants = useVariants(product);
   const { selectedVariants, selectColor, selectStorage } = variants;
   const { relatedProducts, isLoading: isLoadingRelated } = useRelatedProductsService(product.id);
-  const { handleBuyNow, handleAddToCart } = useProductActions({ productId: product.id, quantity });
+  const { handleBuyNow, handleAddToCart } = useProductActions({
+    product,
+    quantity,
+    selectedVariants,
+  });
   const { updatedProduct } = useProductWithVariants({ product, variants });
 
   return (

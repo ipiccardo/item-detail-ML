@@ -6,6 +6,7 @@ import { JSX, useState } from "react";
 import { Search, MapPin, ShoppingCart, Menu, ChevronDown, X } from "lucide-react";
 import { CategoriesDropdown } from "./CategoriesDropdown";
 import { MobileMenu } from "./MobileMenu";
+import { CartIcon } from "./CartIcon";
 
 export const MercadoLibreHeader = (): JSX.Element => {
     const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
@@ -71,9 +72,9 @@ export const MercadoLibreHeader = (): JSX.Element => {
                     </div>
 
                     {/* Mobile: Cart only */}
-                    <button className="lg:hidden text-gray-600">
-                        <ShoppingCart className="w-6 h-6" />
-                    </button>
+                    <div className="lg:hidden">
+                        <CartIcon />
+                    </div>
 
                     {/* Desktop: User Actions */}
 
@@ -120,9 +121,7 @@ export const MercadoLibreHeader = (): JSX.Element => {
                             <a href="#" className="text-gray-600 hover:text-blue-600">Creá tu cuenta</a>
                             <a href="#" className="text-gray-600 hover:text-blue-600">Ingresá</a>
                             <a href="#" className="text-gray-600 hover:text-blue-600">Mis compras</a>
-                            <button className="text-gray-600 hover:text-blue-600">
-                                <ShoppingCart className="w-5 h-5" />
-                            </button>
+                            <CartIcon />
                         </div>
                     </div>
                 </div>

@@ -9,6 +9,7 @@ import {
   useRelatedProductsService,
   useProductActions,
   useProductWithVariants,
+  useFavorites,
 } from "@/hooks";
 import ImageGallery from "./ui/ImageGallery";
 import ProductPrice from "./ui/ProductPrice";
@@ -39,6 +40,12 @@ export default function ProductDetail({ product }: ProductDetailProps): JSX.Elem
     selectedVariants,
   });
   const { updatedProduct } = useProductWithVariants({ product, variants });
+  const { toggleFavorite, isFavorite } = useFavorites();
+  const isProductFavorite = isFavorite(product.id);
+
+  const handleToggleFavorite = () => {
+    toggleFavorite(product.id);
+  };
 
   return (
     <>
@@ -55,7 +62,13 @@ export default function ProductDetail({ product }: ProductDetailProps): JSX.Elem
 
             {/* Middle Column - Product Info */}
             <div className="w-full lg:flex-1 bg-white lg:rounded-md lg:max-w-[360px] px-4 lg:px-0 pt-3 lg:pt-0 product-info-column">
-              <ProductHeader title={product.title} rating={product.rating} sales={product.seller.sales} />
+              <ProductHeader
+                title={product.title}
+                rating={product.rating}
+                sales={product.seller.sales}
+                isFavorite={isProductFavorite}
+                onToggleFavorite={handleToggleFavorite}
+              />
 
               <ProductPrice product={updatedProduct} />
 
@@ -64,6 +77,8 @@ export default function ProductDetail({ product }: ProductDetailProps): JSX.Elem
                 quantity={quantity}
                 onBuyNow={handleBuyNow}
                 onAddToCart={handleAddToCart}
+                isFavorite={isProductFavorite}
+                onToggleFavorite={handleToggleFavorite}
               />
 
               <VariantSelector

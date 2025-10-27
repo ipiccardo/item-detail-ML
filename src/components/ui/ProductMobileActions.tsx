@@ -1,6 +1,7 @@
 /* eslint-disable max-len */
 import { JSX } from "react";
 import { FavoriteButton } from "./FavoriteButton";
+import { CompareButton } from "./CompareButton";
 
 interface ProductMobileActionsProps {
   stock: number;
@@ -9,6 +10,9 @@ interface ProductMobileActionsProps {
   onAddToCart: () => void;
   isFavorite?: boolean;
   onToggleFavorite?: () => void;
+  isInCompare?: boolean;
+  canAddMore?: boolean;
+  onToggleCompare?: () => void;
 }
 
 export const ProductMobileActions = ({
@@ -18,6 +22,9 @@ export const ProductMobileActions = ({
   onAddToCart,
   isFavorite = false,
   onToggleFavorite,
+  isInCompare = false,
+  canAddMore = true,
+  onToggleCompare,
 }: ProductMobileActionsProps): JSX.Element => {
   return (
     <div className="lg:hidden mb-4">
@@ -69,11 +76,21 @@ export const ProductMobileActions = ({
         </div>
       </div>
 
-      {/* Favorites and Share */}
+      {/* Favorites, Compare and Share */}
       <div className="flex flex-col gap-3 pt-4">
         {onToggleFavorite && (
           <div className="flex justify-center">
             <FavoriteButton variant="full" isFavorite={isFavorite} onToggle={onToggleFavorite} />
+          </div>
+        )}
+        {onToggleCompare && (
+          <div className="flex justify-center">
+            <CompareButton
+              variant="full"
+              isInCompare={isInCompare}
+              canAddMore={canAddMore}
+              onToggle={onToggleCompare}
+            />
           </div>
         )}
         <button className="flex items-center justify-center gap-1 text-sm text-blue-600 py-2">

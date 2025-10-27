@@ -11,6 +11,7 @@ import {
   useProductWithVariants,
   useFavorites,
 } from "@/hooks";
+import { useCompareStore } from "@/store/compareStore";
 import ImageGallery from "./ui/ImageGallery";
 import ProductPrice from "./ui/ProductPrice";
 import { VariantSelector } from "./ui/VariantSelector";
@@ -47,6 +48,21 @@ export default function ProductDetail({ product }: ProductDetailProps): JSX.Elem
     toggleFavorite(product.id);
   };
 
+  // Comparación de productos
+  const compareProducts = useCompareStore((state) => state.products);
+  const addToCompare = useCompareStore((state) => state.addToCompare);
+  const removeFromCompare = useCompareStore((state) => state.removeFromCompare);
+  const canAddMore = useCompareStore((state) => state.canAddMore());
+  const isProductInCompare = compareProducts.some((p) => p.id === product.id);
+
+  const handleToggleCompare = (): void => {
+    if (isProductInCompare) {
+      removeFromCompare(product.id);
+    } else {
+      addToCompare(product);
+    }
+  };
+
   return (
     <>
       <ProductMetadata product={product} />
@@ -79,6 +95,9 @@ export default function ProductDetail({ product }: ProductDetailProps): JSX.Elem
                 onAddToCart={handleAddToCart}
                 isFavorite={isProductFavorite}
                 onToggleFavorite={handleToggleFavorite}
+                isInCompare={isProductInCompare}
+                canAddMore={canAddMore}
+                onToggleCompare={handleToggleCompare}
               />
 
               <VariantSelector
@@ -105,6 +124,9 @@ export default function ProductDetail({ product }: ProductDetailProps): JSX.Elem
               onBuyNow={handleBuyNow}
               onAddToCart={handleAddToCart}
               product={product}
+              isInCompare={isProductInCompare}
+              canAddMore={canAddMore}
+              onToggleCompare={handleToggleCompare}
             />
           </div>
 

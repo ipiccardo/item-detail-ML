@@ -8,6 +8,7 @@ import { CategoriesDropdown } from "./CategoriesDropdown";
 import { MobileMenu } from "./MobileMenu";
 import { CartIcon } from "./CartIcon";
 import { FavoritesIcon } from "./FavoritesIcon";
+import { CompareIcon } from "./CompareIcon";
 
 export const MercadoLibreHeader = (): JSX.Element => {
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
@@ -130,6 +131,7 @@ export const MercadoLibreHeader = (): JSX.Element => {
                 Mis compras
               </a>
               <FavoritesIcon />
+              <CompareIcon />
               <CartIcon />
             </div>
           </div>

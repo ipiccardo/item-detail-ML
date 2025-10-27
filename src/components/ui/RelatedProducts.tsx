@@ -1,4 +1,3 @@
-/* eslint-disable max-len */
 import React from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -52,13 +51,14 @@ export const RelatedProducts: React.FC<RelatedProductsProps> = ({
               onClick={() => handleProductClick(product.id)}
               className="group ml-card rounded-lg p-4 hover:shadow-lg transition-all cursor-pointer"
             >
-              <div className="aspect-square bg-gray-50 rounded-lg overflow-hidden mb-3">
+              <div className="aspect-square bg-gray-50 rounded-lg mb-3 flex items-center justify-center p-4">
                 <Image
                   src={imageUrl}
                   alt={product.title}
                   width={200}
                   height={200}
-                  className="w-full h-full object-contain group-hover:scale-105 transition-transform"
+                  className="max-w-full max-h-full w-auto h-auto object-contain
+                  group-hover:scale-105 transition-transform"
                 />
               </div>
 

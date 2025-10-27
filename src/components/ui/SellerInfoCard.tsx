@@ -3,6 +3,7 @@
 
 import { JSX, useState, useEffect, useRef } from "react";
 import { Shield, RotateCcw } from "lucide-react";
+import { CompareButton } from "./CompareButton";
 
 interface SellerInfoCardProps {
   seller: {
@@ -21,6 +22,9 @@ interface SellerInfoCardProps {
   onDecrement: () => void;
   onBuyNow: () => void;
   onAddToCart: () => void;
+  isInCompare?: boolean;
+  canAddMore?: boolean;
+  onToggleCompare?: () => void;
 }
 
 export const SellerInfoCard = ({
@@ -30,6 +34,9 @@ export const SellerInfoCard = ({
   onDecrement,
   onBuyNow,
   onAddToCart,
+  isInCompare = false,
+  canAddMore = true,
+  onToggleCompare,
 }: SellerInfoCardProps): JSX.Element => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -57,9 +64,7 @@ export const SellerInfoCard = ({
       <div className="mb-4 pb-4 border-b border-gray-100">
         <div className="mb-3">
           <p className="text-sm font-semibold text-green-600 mb-1">Llega gratis mañana</p>
-          <button className="text-xs text-blue-600 hover:underline">
-            Más detalles y formas de entrega
-          </button>
+          <button className="text-xs text-blue-600 hover:underline">Más detalles y formas de entrega</button>
         </div>
 
         <div className="mb-1">
@@ -67,13 +72,9 @@ export const SellerInfoCard = ({
             Retirá gratis a partir de mañana{" "}
             <span className="font-normal text-gray-800">en correos y otros puntos</span>
           </p>
-          <p className="text-[11px] text-gray-500">
-            Comprando dentro de las próximas
-          </p>
+          <p className="text-[11px] text-gray-500">Comprando dentro de las próximas</p>
           <p className="text-[11px] text-gray-500 mb-1">4 h 35 min</p>
-          <button className="text-xs text-blue-600 hover:underline">
-            Ver en el mapa
-          </button>
+          <button className="text-xs text-blue-600 hover:underline">Ver en el mapa</button>
         </div>
       </div>
 
@@ -121,8 +122,9 @@ export const SellerInfoCard = ({
                         }
                         setIsDropdownOpen(false);
                       }}
-                      className={`w-full text-left px-3 py-2 text-xs hover:bg-blue-50 transition-colors ${quantity === num ? "bg-blue-50 text-blue-600 font-semibold" : "ml-text-primary"
-                        }`}
+                      className={`w-full text-left px-3 py-2 text-xs hover:bg-blue-50 transition-colors ${
+                        quantity === num ? "bg-blue-50 text-blue-600 font-semibold" : "ml-text-primary"
+                      }`}
                     >
                       {num} unidad{num !== 1 ? "es" : ""}
                     </button>
@@ -152,6 +154,13 @@ export const SellerInfoCard = ({
         </button>
       </div>
 
+      {/* Compare Button */}
+      {onToggleCompare && (
+        <div className="mb-4 pb-4 border-b border-gray-100">
+          <CompareButton variant="full" isInCompare={isInCompare} canAddMore={canAddMore} onToggle={onToggleCompare} />
+        </div>
+      )}
+
       {/* Seller Info */}
       <div className="mb-4 pb-4 border-b border-gray-100">
         <div className="flex items-center gap-2">
@@ -162,7 +171,11 @@ export const SellerInfoCard = ({
             <p className="text-xs ml-text-primary leading-tight">
               Tienda oficial <span className="text-blue-600 font-semibold">Mercado Libre</span>
               <svg className="w-3 h-3 inline ml-0.5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                <path
+                  fillRule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clipRule="evenodd"
+                />
               </svg>
             </p>
             <p className="text-[10px] text-gray-500">+1 M ventas</p>
@@ -176,7 +189,8 @@ export const SellerInfoCard = ({
           <RotateCcw className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
           <div>
             <p className="text-xs ml-text-primary leading-relaxed">
-              <span className="text-blue-600 font-semibold">Devolución gratis.</span> Tenés 30 días desde que lo recibís.
+              <span className="text-blue-600 font-semibold">Devolución gratis.</span> Tenés 30 días desde que lo
+              recibís.
             </p>
           </div>
         </div>
@@ -185,14 +199,25 @@ export const SellerInfoCard = ({
           <Shield className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
           <div>
             <p className="text-xs ml-text-primary leading-relaxed">
-              <span className="text-blue-600 font-semibold">Compra Protegida</span>, recibí el producto que esperabas o te devolvemos tu dinero.
+              <span className="text-blue-600 font-semibold">Compra Protegida</span>, recibí el producto que esperabas o
+              te devolvemos tu dinero.
             </p>
           </div>
         </div>
 
         <div className="flex items-start gap-2">
-          <svg className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <svg
+            className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
           </svg>
           <div>
             <p className="text-xs ml-text-primary leading-relaxed">12 meses de garantía de fábrica.</p>
